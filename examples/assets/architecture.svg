@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="180" viewBox="0 0 520 180" role="img" aria-label="Three-tier architecture">
+  <rect width="520" height="180" fill="#f6f8fa" rx="8"/>
+  <g font-family="-apple-system, Segoe UI, Roboto, sans-serif" font-size="13" text-anchor="middle">
+    <rect x="24" y="50" width="120" height="70" rx="6" fill="#dbeafe" stroke="#3572b0"/>
+    <text x="84" y="80" fill="#0b4a8f">Browser</text>
+    <text x="84" y="98" fill="#4b5563" font-size="11">React app</text>
+
+    <rect x="200" y="50" width="120" height="70" rx="6" fill="#dcfce7" stroke="#2f855a"/>
+    <text x="260" y="80" fill="#14532d">API</text>
+    <text x="260" y="98" fill="#4b5563" font-size="11">Lambda</text>
+
+    <rect x="376" y="50" width="120" height="70" rx="6" fill="#fef3c7" stroke="#b45309"/>
+    <text x="436" y="80" fill="#78350f">Storage</text>
+    <text x="436" y="98" fill="#4b5563" font-size="11">DynamoDB</text>
+
+    <path d="M144 85 H200" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M320 85 H376" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="260" y="28" fill="#374151" font-size="12" font-weight="600">Request path</text>
+  </g>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+</svg>

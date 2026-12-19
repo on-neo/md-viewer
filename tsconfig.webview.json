@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "noEmit": true
+  },
+  "include": [
+    "src/webview/webviewMain.ts",
+    "web/markdownCore.ts",
+    "web/codeHighlight.ts",
+    "web/viewerDom.ts",
+    "web/viewerDomPreview.ts",
+    "web/viewerDomFold.ts",
+    "web/viewerDomEdit.ts",
+    "web/inlineMarkdown.ts",
+    "web/sourceEdit.ts",
+    "web/viewerDomOutline.ts",
+    "web/diagrams/*.ts",
+    "web/types/*.d.ts",
+    "web/styles/*.ts"
+  ],
+  "exclude": ["node_modules", "out", "web/dist"]
+}

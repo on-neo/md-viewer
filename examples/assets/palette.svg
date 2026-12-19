@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="80" viewBox="0 0 320 80" role="img" aria-label="Colour palette swatches">
+  <rect width="320" height="80" fill="none"/>
+  <g>
+    <rect x="0"   y="10" width="60" height="60" rx="6" fill="#1f77b4"/>
+    <rect x="65"  y="10" width="60" height="60" rx="6" fill="#2ca02c"/>
+    <rect x="130" y="10" width="60" height="60" rx="6" fill="#ff7f0e"/>
+    <rect x="195" y="10" width="60" height="60" rx="6" fill="#d62728"/>
+    <rect x="260" y="10" width="60" height="60" rx="6" fill="#9467bd"/>
+  </g>
+</svg>

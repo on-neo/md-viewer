@@ -1,0 +1,101 @@
+{
+  "name": "markdown-visual-viewer",
+  "displayName": "Markdown Visual Viewer",
+  "description": "Visualize Markdown with images, tables, Mermaid and draw.io diagrams, plus a heading outline graph",
+  "version": "0.1.4",
+  "private": true,
+  "publisher": "local",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "mdVisualViewer.preview",
+        "title": "Preview Markdown (Visual Viewer)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "mdVisualViewer.preview",
+          "when": "resourceExtname == .md || resourceExtname == .markdown || resourceLangId == markdown",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "mdVisualViewer.preview",
+          "when": "resourceExtname == .md || resourceExtname == .markdown || resourceLangId == markdown",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "mdVisualViewer.preview",
+          "when": "resourceExtname == .md || resourceExtname == .markdown || resourceLangId == markdown",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "mdVisualViewer.preview",
+        "key": "shift+alt+m",
+        "when": "resourceExtname == .md || resourceExtname == .markdown || resourceLangId == markdown"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run clean && npm run prepare:assets && npm run compile && npm run compile:webview",
+    "clean": "rimraf out",
+    "prepare:assets": "node scripts/prepare-assets.mjs",
+    "compile": "node esbuild.extension.js",
+    "compile:webview": "node esbuild.webview.js",
+    "watch": "node esbuild.extension.js --watch",
+    "watch:webview": "node esbuild.webview.js --watch",
+    "package:vsix": "vsce package patch --no-git-tag-version --allow-missing-repository",
+    "install:vsix": "code --install-extension markdown-visual-viewer-$npm_package_version.vsix --force",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.webview.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "standalone:dev": "npm run prepare:assets && vite --config standalone/vite.config.ts",
+    "standalone:build": "npm run prepare:assets && vite build --config standalone/vite.config.ts",
+    "standalone:preview": "vite preview --config standalone/vite.config.ts",
+    "standalone:typecheck": "tsc -p standalone/tsconfig.json",
+    "web:build": "vite build --config web/vite.config.ts && tsc -p web/tsconfig.json",
+    "web:typecheck": "tsc -p web/tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "dompurify": "^3.5.1",
+    "markdown-it": "^15.1.0",
+    "markdown-it-anchor": "^10.1.0",
+    "markdown-it-footnote": "^4.1.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "mermaid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vitejs/plugin-react": "^5.0.3",
+    "@vscode/vsce": "^3.7.1",
+    "esbuild": "^0.27.2",
+    "jsdom": "^27.3.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "rimraf": "^6.1.2",
+    "typescript": "~5.7.0",
+    "vite": "^7.1.3",
+    "vitest": "^4.0.15"
+  }
+}

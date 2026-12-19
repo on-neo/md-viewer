@@ -1,0 +1,206 @@
+/* Adapted from JSON Schema Viewer (https://github.com/miman/json-schema-viewer), Apache-2.0.
+   Modified to display Markdown; see THIRD_PARTY_NOTICES.md. */
+:root {
+  --app-bg: #1e1e1e;
+  --app-fg: #d4d4d4;
+  --app-panel: #252526;
+  --app-border: #3c3c3c;
+  --app-accent: #4ec9b0;
+  --app-muted: #808080;
+  --app-error: #f14c4c;
+  color-scheme: dark light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --app-bg: #ffffff;
+    --app-fg: #24292f;
+    --app-panel: #f5f5f5;
+    --app-border: #d8dee4;
+    --app-accent: #267f99;
+    --app-muted: #656d76;
+    --app-error: #d32f2f;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--app-bg);
+  color: var(--app-fg);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.app-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--app-panel);
+  border-block-end: 1px solid var(--app-border);
+}
+
+.app-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--app-accent);
+}
+
+.app-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar-group-label {
+  color: var(--app-muted);
+  font-size: 12px;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--app-border);
+}
+
+.toolbar-btn {
+  font: inherit;
+  font-size: max(0.875rem, 1em);
+  padding: 6px 12px;
+  min-height: 32px;
+  border: 1px solid var(--app-border);
+  border-radius: 4px;
+  background: var(--app-bg);
+  color: var(--app-fg);
+  cursor: pointer;
+}
+
+.toolbar-btn:hover {
+  border-color: var(--app-accent);
+}
+
+.toolbar-btn.active,
+.toolbar-btn.primary {
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+  color: #ffffff;
+}
+
+.toolbar-btn:focus-visible,
+.paste-area:focus-visible,
+.url-input:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .toolbar-btn {
+    min-height: 44px;
+  }
+}
+
+.input-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background: var(--app-panel);
+  border-block-end: 1px solid var(--app-border);
+}
+
+.input-label {
+  font-size: 12px;
+  color: var(--app-muted);
+}
+
+.input-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.input-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--app-muted);
+}
+
+.paste-area {
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: max(0.8125rem, 1em);
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--app-border);
+  border-radius: 4px;
+  background: var(--app-bg);
+  color: var(--app-fg);
+  resize: vertical;
+}
+
+.url-input {
+  font: inherit;
+  font-size: max(0.875rem, 1em);
+  flex: 1 1 320px;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid var(--app-border);
+  border-radius: 4px;
+  background: var(--app-bg);
+  color: var(--app-fg);
+}
+
+.app-status {
+  min-height: 24px;
+  padding: 4px 16px;
+  font-size: 12px;
+  color: var(--app-muted);
+}
+
+.app-error {
+  color: var(--app-error);
+}
+
+.drop-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 10;
+}
+
+.drop-overlay-text {
+  padding: 24px 32px;
+  border: 2px dashed var(--app-accent);
+  border-radius: 12px;
+  background: var(--app-panel);
+  color: var(--app-fg);
+  font-size: 16px;
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}

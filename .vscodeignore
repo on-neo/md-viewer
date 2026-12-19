@@ -1,0 +1,21 @@
+.vscode/**
+.vscode-test/**
+.github/**
+node_modules/**
+src/**
+web/**
+standalone/**
+standalone-dist/**
+test/**
+scripts/**
+# The viewer is copied to out/vendor/ at build time; shipping the source copy
+# too would double the package size.
+vendor/**
+!vendor/drawio/LICENSE
+**/tsconfig*.json
+**/*.map
+**/*.ts
+**/*.tsx
+esbuild.*.js
+vitest.config.*
+.gitignore
