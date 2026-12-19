@@ -3,6 +3,9 @@
 View Markdown **visually** — images, tables, Mermaid and draw.io diagrams — in the browser and
 inside VS Code.
 
+**[Watch the 37-second demo on YouTube](https://youtube.com/shorts/F2thJaN9rjs)**: the same file in
+VS Code's built-in preview and in this viewer.
+
 The UI follows the sibling `json-viewer` project: the same layout, header, stylesheet and two-view
 structure, but the content is a rendered Markdown document instead of a JSON tree.
 
