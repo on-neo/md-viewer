@@ -138,6 +138,11 @@ npm run compile && npm run compile:webview
 Press `F5` to launch an Extension Development Host on the `examples/` folder — no install needed, and
 it reloads on rebuild. `npm run watch` and `npm run watch:webview` rebuild on change.
 
+GitHub Actions (`.github/workflows/build.yml`) type checks, tests and builds the `.vsix` on every
+push to `main` and every pull request; download it from the run's **Artifacts**. To publish a
+release with the `.vsix` attached, push a tag matching the version in `package.json`, such as
+`v0.1.5`.
+
 ## Reusable package
 
 `web/` is a standalone renderer with no VS Code dependency:
