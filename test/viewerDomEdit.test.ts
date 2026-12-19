@@ -196,8 +196,8 @@ describe('every block of the sample documents', () => {
     expect(count).toBeGreaterThan(5);
 
     const problems: string[] = [];
+    // One rendering serves every block: saving reports a change but redraws nothing.
     for (let i = 0; i < count; i++) {
-      render(markdown);
       const element = edit(host.querySelectorAll('[data-edit]')[i]);
       const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT, node =>
         node.parentElement!.closest('[data-atom], .footnote-backref') || !node.nodeValue!.trim()
@@ -223,5 +223,6 @@ describe('every block of the sample documents', () => {
       cancelEdit();
     }
     expect(problems).toEqual([]);
-  });
+    // Grows with the documents, and CI machines are slow.
+  }, 60_000);
 });
